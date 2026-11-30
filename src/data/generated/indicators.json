@@ -1,0 +1,2787 @@
+{
+  "meta": {
+    "source": "Banque mondiale — World Development Indicators (api.worldbank.org)",
+    "license": "CC BY 4.0",
+    "fetchedAt": "2026-11-30",
+    "indicators": {
+      "population": {
+        "code": "SP.POP.TOTL",
+        "label": "Population totale",
+        "lastUpdated": "2026-11-11"
+      },
+      "gdp": {
+        "code": "NY.GDP.MKTP.CD",
+        "label": "PIB (US$ courants)",
+        "lastUpdated": "2026-11-11"
+      },
+      "gdpPerCapita": {
+        "code": "NY.GDP.PCAP.CD",
+        "label": "PIB par habitant (US$ courants)",
+        "lastUpdated": "2026-11-11"
+      },
+      "area": {
+        "code": "AG.SRF.TOTL.K2",
+        "label": "Superficie (km²)",
+        "lastUpdated": "2026-11-11"
+      },
+      "forestPct": {
+        "code": "AG.LND.FRST.ZS",
+        "label": "Forêt (% du territoire)",
+        "lastUpdated": "2026-11-11"
+      },
+      "forestKm2": {
+        "code": "AG.LND.FRST.K2",
+        "label": "Surface forestière (km²)",
+        "lastUpdated": "2026-11-11"
+      },
+      "urbanPct": {
+        "code": "SP.URB.TOTL.IN.ZS",
+        "label": "Population urbaine (%)",
+        "lastUpdated": "2026-11-11"
+      },
+      "lifeExp": {
+        "code": "SP.DYN.LE00.IN",
+        "label": "Espérance de vie (années)",
+        "lastUpdated": "2026-11-11"
+      },
+      "electricity": {
+        "code": "EG.ELC.ACCS.ZS",
+        "label": "Accès à l'électricité (% de la population)",
+        "lastUpdated": "2026-11-11"
+      }
+    },
+    "notCovered": [
+      "ESH"
+    ]
+  },
+  "countries": {
+    "BDI": {
+      "population": {
+        "value": 14390003,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 3364713864.08,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 233.82,
+        "year": 2025
+      },
+      "area": {
+        "value": 27834,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 10.89,
+        "year": 2024,
+        "first": {
+          "value": 7.55,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 2796.4,
+        "year": 2025,
+        "first": {
+          "value": 1939.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 25.69,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.82,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 20.1,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 44.2,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "CMR": {
+      "population": {
+        "value": 29879337,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 58933453923.76,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1972.38,
+        "year": 2025
+      },
+      "area": {
+        "value": 475442,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 40.74,
+        "year": 2024,
+        "first": {
+          "value": 45.69,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 191432.2,
+        "year": 2025,
+        "first": {
+          "value": 215974.9,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 55.67,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.97,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 72,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -11.4,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "CPV": {
+      "population": {
+        "value": 527326,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 3056630435.32,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 5796.47,
+        "year": 2025
+      },
+      "area": {
+        "value": 4030,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 12.52,
+        "year": 2024,
+        "first": {
+          "value": 9.4,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 510.6,
+        "year": 2025,
+        "first": {
+          "value": 379,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 77.63,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 76.22,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 98.4,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 34.7,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "CAF": {
+      "population": {
+        "value": 5513282,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 3066109226.4,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 556.13,
+        "year": 2025
+      },
+      "area": {
+        "value": 622980,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 72.46,
+        "year": 2024,
+        "first": {
+          "value": 73.98,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 450948.7,
+        "year": 2025,
+        "first": {
+          "value": 460849.9,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 44.55,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 57.67,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 18.2,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -2.1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "TCD": {
+      "population": {
+        "value": 21003705,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 21472835225.43,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1022.34,
+        "year": 2025
+      },
+      "area": {
+        "value": 1284000,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 2.97,
+        "year": 2024,
+        "first": {
+          "value": 5.05,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 36113.2,
+        "year": 2025,
+        "first": {
+          "value": 63527.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 27.57,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 55.24,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 13.4,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -43.2,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "COM": {
+      "population": {
+        "value": 882847,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 1814920856.27,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 2055.76,
+        "year": 2025
+      },
+      "area": {
+        "value": 1869.7,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 17.79,
+        "year": 2024,
+        "first": {
+          "value": 22.99,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 333.7,
+        "year": 2025,
+        "first": {
+          "value": 427.8,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 33.94,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 67.02,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 91.7,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -22,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "COG": {
+      "population": {
+        "value": 6484437,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 16306633778.77,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 2514.73,
+        "year": 2025
+      },
+      "area": {
+        "value": 342000,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 63.95,
+        "year": 2024,
+        "first": {
+          "value": 64.82,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 218538,
+        "year": 2025,
+        "first": {
+          "value": 221350,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 64.12,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 66,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 53,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -1.3,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "COD": {
+      "population": {
+        "value": 112832473,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 91030531316.99,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 806.78,
+        "year": 2025
+      },
+      "area": {
+        "value": 2345410,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 61.52,
+        "year": 2024,
+        "first": {
+          "value": 67.84,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 1391890.5,
+        "year": 2025,
+        "first": {
+          "value": 1537903.1,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 45.11,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 62.07,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 22.5,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -9.5,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "BEN": {
+      "population": {
+        "value": 14814460,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 24566420903.53,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1658.27,
+        "year": 2025
+      },
+      "area": {
+        "value": 114760,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 28.12,
+        "year": 2024,
+        "first": {
+          "value": 50.32,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 31332.7,
+        "year": 2025,
+        "first": {
+          "value": 56742.7,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 53.36,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 60.96,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 59,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -44.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "GNQ": {
+      "population": {
+        "value": 1938431,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 12823210425.92,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 6615.25,
+        "year": 2025
+      },
+      "area": {
+        "value": 28051.5,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 86.09,
+        "year": 2024,
+        "first": {
+          "value": 93.25,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 24066.2,
+        "year": 2025,
+        "first": {
+          "value": 26155.8,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 71.58,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.91,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 65.1,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "ETH": {
+      "population": {
+        "value": 135472051,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 126358758448.36,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 932.73,
+        "year": 2025
+      },
+      "area": {
+        "value": 1129818.8,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 23.84,
+        "year": 2024,
+        "first": {
+          "value": 27.81,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 267471,
+        "year": 2025,
+        "first": {
+          "value": 278094,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 24.11,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 67.6,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 56.6,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -3.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "ERI": {
+      "population": {
+        "value": 3607003,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 2065001626.02,
+        "year": 2011
+      },
+      "gdpPerCapita": {
+        "value": 688.68,
+        "year": 2011
+      },
+      "area": {
+        "value": 121630,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 11.99,
+        "year": 2024,
+        "first": {
+          "value": 15.76,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 14420.2,
+        "year": 2025,
+        "first": {
+          "value": 15915.1,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 34.54,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 68.89,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 55.3,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -9.4,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "DJI": {
+      "population": {
+        "value": 1184076,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 4624533092.32,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 3905.6,
+        "year": 2025
+      },
+      "area": {
+        "value": 23200,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 0.26,
+        "year": 2024,
+        "first": {
+          "value": 0.24,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 59.3,
+        "year": 2025,
+        "first": {
+          "value": 56,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 72.98,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 66.2,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 69.2,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 5.9,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "GAB": {
+      "population": {
+        "value": 2593130,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 21427119323.28,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 8263.03,
+        "year": 2025
+      },
+      "area": {
+        "value": 267670,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 91.44,
+        "year": 2024,
+        "first": {
+          "value": 91.98,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 235553.1,
+        "year": 2025,
+        "first": {
+          "value": 237016.2,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 92.09,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 68.51,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 95.1,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -0.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "GMB": {
+      "population": {
+        "value": 2822093,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 2593673987.53,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 919.06,
+        "year": 2025
+      },
+      "area": {
+        "value": 11295,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 21.34,
+        "year": 2024,
+        "first": {
+          "value": 35.36,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 2094.7,
+        "year": 2025,
+        "first": {
+          "value": 3578.7,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 64.99,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 66.06,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 69,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -41.5,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "GHA": {
+      "population": {
+        "value": 35064272,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 114209905278.72,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 3257.16,
+        "year": 2025
+      },
+      "area": {
+        "value": 238539,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 30.86,
+        "year": 2024,
+        "first": {
+          "value": 27.09,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 70563.6,
+        "year": 2025,
+        "first": {
+          "value": 61633.6,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 58.92,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 65.69,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 91.9,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 14.5,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "GIN": {
+      "population": {
+        "value": 15099727,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 28346024753.29,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1877.25,
+        "year": 2025
+      },
+      "area": {
+        "value": 245857,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 20.04,
+        "year": 2024,
+        "first": {
+          "value": 26.58,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 48573.1,
+        "year": 2025,
+        "first": {
+          "value": 65322.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 38.52,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 60.9,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 53.8,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -25.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "CIV": {
+      "population": {
+        "value": 32711547,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 99773555666.2,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 3050.1,
+        "year": 2025
+      },
+      "area": {
+        "value": 322460,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 12.12,
+        "year": 2024,
+        "first": {
+          "value": 19.38,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 37741.3,
+        "year": 2025,
+        "first": {
+          "value": 61626.2,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 54.55,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 62.11,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 72.9,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -38.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "KEN": {
+      "population": {
+        "value": 57532493,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 135941278878.82,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 2362.86,
+        "year": 2025
+      },
+      "area": {
+        "value": 591970,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 6.63,
+        "year": 2024,
+        "first": {
+          "value": 6.71,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 39138.1,
+        "year": 2025,
+        "first": {
+          "value": 38162.1,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 32.21,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.83,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 77,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 2.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "LSO": {
+      "population": {
+        "value": 2363325,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 2573572920.05,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1088.96,
+        "year": 2025
+      },
+      "area": {
+        "value": 30360,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 1.14,
+        "year": 2024,
+        "first": {
+          "value": 1.14,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 345.2,
+        "year": 2025,
+        "first": {
+          "value": 345.2,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 44.67,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 57.8,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 60.6,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 0,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "LBR": {
+      "population": {
+        "value": 5731206,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 5245938900,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 915.33,
+        "year": 2025
+      },
+      "area": {
+        "value": 111370,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 66.1,
+        "year": 2024,
+        "first": {
+          "value": 83.15,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 63265.2,
+        "year": 2025,
+        "first": {
+          "value": 80087.6,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 56.08,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 62.32,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 34.9,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -21,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "LBY": {
+      "population": {
+        "value": 7458555,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 48098909613.63,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 6448.82,
+        "year": 2025
+      },
+      "area": {
+        "value": 1759540,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 0.12,
+        "year": 2024,
+        "first": {
+          "value": 0.12,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 2053.3,
+        "year": 2025,
+        "first": {
+          "value": 2136.7,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 87.91,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 71.12,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 77.4,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -3.9,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MDG": {
+      "population": {
+        "value": 32740678,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 19620352035.79,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 599.27,
+        "year": 2025
+      },
+      "area": {
+        "value": 591896,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 17.27,
+        "year": 2024,
+        "first": {
+          "value": 22.38,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 99220.8,
+        "year": 2025,
+        "first": {
+          "value": 130143.6,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 32.9,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.84,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 42.5,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -23.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MWI": {
+      "population": {
+        "value": 22216120,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 14918276698.3,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 671.51,
+        "year": 2025
+      },
+      "area": {
+        "value": 118484,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 22,
+        "year": 2024,
+        "first": {
+          "value": 32.69,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 20317,
+        "year": 2025,
+        "first": {
+          "value": 30817,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 17.59,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 67.56,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 15.6,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -34.1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MLI": {
+      "population": {
+        "value": 25198821,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 30069148580.77,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1193.28,
+        "year": 2025
+      },
+      "area": {
+        "value": 1241238,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 8.67,
+        "year": 2024,
+        "first": {
+          "value": 10.65,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 104792.5,
+        "year": 2025,
+        "first": {
+          "value": 129929,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 32.21,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 60.68,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 49.5,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -19.3,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MRT": {
+      "population": {
+        "value": 5315065,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 11679910946.44,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 2197.51,
+        "year": 2025
+      },
+      "area": {
+        "value": 1030700,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 0.99,
+        "year": 2024,
+        "first": {
+          "value": 0.93,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 10191.3,
+        "year": 2025,
+        "first": {
+          "value": 9534.3,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 61.49,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 68.71,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 52.2,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 6.9,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MUS": {
+      "population": {
+        "value": 1243741,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 16157804491.76,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 12991.29,
+        "year": 2025
+      },
+      "area": {
+        "value": 2010,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 19.15,
+        "year": 2024,
+        "first": {
+          "value": 20.66,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 382.9,
+        "year": 2025,
+        "first": {
+          "value": 419.3,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 39.04,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 73.79,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 100,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -8.7,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MAR": {
+      "population": {
+        "value": 38430770,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 182374250612.28,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 4672.47,
+        "year": 2025
+      },
+      "area": {
+        "value": 446550,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 12.76,
+        "year": 2024,
+        "first": {
+          "value": 12.77,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 56953.4,
+        "year": 2025,
+        "first": {
+          "value": 56986.7,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 63.13,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 75.49,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 100,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -0.1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "MOZ": {
+      "population": {
+        "value": 35631653,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 22337997046.19,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 626.91,
+        "year": 2025
+      },
+      "area": {
+        "value": 799380,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 41.34,
+        "year": 2024,
+        "first": {
+          "value": 49.49,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 322429,
+        "year": 2025,
+        "first": {
+          "value": 389186.2,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 37.21,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.8,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 36.9,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -17.2,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "NAM": {
+      "population": {
+        "value": 3092816,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 15080340653.53,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 4875.93,
+        "year": 2025
+      },
+      "area": {
+        "value": 824292,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 9.77,
+        "year": 2024,
+        "first": {
+          "value": 9.79,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 80429.6,
+        "year": 2025,
+        "first": {
+          "value": 80590.8,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 50.87,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 67.52,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 59.3,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -0.2,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "NER": {
+      "population": {
+        "value": 27917831,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 21646191388.25,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 775.35,
+        "year": 2025
+      },
+      "area": {
+        "value": 1267000,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 0.84,
+        "year": 2024,
+        "first": {
+          "value": 1.05,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 10551,
+        "year": 2025,
+        "first": {
+          "value": 13281,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 18.37,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 61.43,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 21.3,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -20.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "NGA": {
+      "population": {
+        "value": 237527782,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 290794361542.11,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1224.25,
+        "year": 2025
+      },
+      "area": {
+        "value": 923768,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 18.95,
+        "year": 2024,
+        "first": {
+          "value": 22.29,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 171299.6,
+        "year": 2025,
+        "first": {
+          "value": 203020.3,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 63.78,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 54.64,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 62.5,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -15.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "GNB": {
+      "population": {
+        "value": 2249515,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 2527930272.93,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1123.77,
+        "year": 2025
+      },
+      "area": {
+        "value": 36125,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 74.82,
+        "year": 2024,
+        "first": {
+          "value": 78.49,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 20995.9,
+        "year": 2025,
+        "first": {
+          "value": 22071.2,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 46.65,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 64.25,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 43.7,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -4.9,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "RWA": {
+      "population": {
+        "value": 14569341,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 16372132990.23,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1123.74,
+        "year": 2025
+      },
+      "area": {
+        "value": 26340,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 26.09,
+        "year": 2024,
+        "first": {
+          "value": 16.59,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 6346.3,
+        "year": 2025,
+        "first": {
+          "value": 4092.3,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 30.91,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 68.02,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 72,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 55.1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "STP": {
+      "population": {
+        "value": 240254,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 981293586.91,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 4084.4,
+        "year": 2025
+      },
+      "area": {
+        "value": 960,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 57.55,
+        "year": 2024,
+        "first": {
+          "value": 60.98,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 552.8,
+        "year": 2025,
+        "first": {
+          "value": 585.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 69.17,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 69.91,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 77.7,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -5.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "SEN": {
+      "population": {
+        "value": 18931966,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 37006536238.37,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1954.71,
+        "year": 2025
+      },
+      "area": {
+        "value": 196710,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 45.01,
+        "year": 2024,
+        "first": {
+          "value": 46.94,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 86493.2,
+        "year": 2025,
+        "first": {
+          "value": 90379.1,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 55.77,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 68.92,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 82.9,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -4.3,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "SYC": {
+      "population": {
+        "value": 122730,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 2387022853.49,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 19449.38,
+        "year": 2025
+      },
+      "area": {
+        "value": 457,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 58.51,
+        "year": 2024,
+        "first": {
+          "value": 69.48,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 265.2,
+        "year": 2025,
+        "first": {
+          "value": 319.6,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 45.48,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 76.3,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 100,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -17,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "SLE": {
+      "population": {
+        "value": 8819794,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 7464157904.44,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 846.3,
+        "year": 2025
+      },
+      "area": {
+        "value": 72300,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 34.03,
+        "year": 2024,
+        "first": {
+          "value": 40.59,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 24362.7,
+        "year": 2025,
+        "first": {
+          "value": 29294.3,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 45.93,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 61.96,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 39.2,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -16.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "SOM": {
+      "population": {
+        "value": 19654739,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 12995200000.27,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 661.17,
+        "year": 2025
+      },
+      "area": {
+        "value": 637657,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 7.82,
+        "year": 2024,
+        "first": {
+          "value": 11.98,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 48297.5,
+        "year": 2025,
+        "first": {
+          "value": 75160,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 55.14,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 58.97,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 54.4,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -35.7,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "ZAF": {
+      "population": {
+        "value": 64747319,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 427184325997.31,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 6597.71,
+        "year": 2025
+      },
+      "area": {
+        "value": 1219602,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 18.79,
+        "year": 2024,
+        "first": {
+          "value": 17.06,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 228814.2,
+        "year": 2025,
+        "first": {
+          "value": 206922.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 63.82,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 66.31,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 90.2,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 10.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "ZWE": {
+      "population": {
+        "value": 16950795,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 51215643905.59,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 3021.43,
+        "year": 2025
+      },
+      "area": {
+        "value": 390760,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 35.72,
+        "year": 2024,
+        "first": {
+          "value": 40.48,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 137660.1,
+        "year": 2025,
+        "first": {
+          "value": 156581.9,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 40.5,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 63.06,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 62,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -12.1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "SSD": {
+      "population": {
+        "value": 12188788,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 11997800760.22,
+        "year": 2015
+      },
+      "gdpPerCapita": {
+        "value": 1080.15,
+        "year": 2015
+      },
+      "area": {
+        "value": 646883,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 11.33,
+        "year": 2024
+      },
+      "forestKm2": {
+        "value": 71600,
+        "year": 2025
+      },
+      "urbanPct": {
+        "value": 21.68,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 57.74,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 5.4,
+        "year": 2024
+      }
+    },
+    "SDN": {
+      "population": {
+        "value": 51662147,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 60162634574.47,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1164.54,
+        "year": 2025
+      },
+      "area": {
+        "value": 1878000,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 11.86,
+        "year": 2024
+      },
+      "forestKm2": {
+        "value": 219804,
+        "year": 2025
+      },
+      "urbanPct": {
+        "value": 34.93,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 66.52,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 66,
+        "year": 2024
+      }
+    },
+    "SWZ": {
+      "population": {
+        "value": 1256174,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 5160679612.82,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 4108.25,
+        "year": 2025
+      },
+      "area": {
+        "value": 17364,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 25.27,
+        "year": 2024,
+        "first": {
+          "value": 27.36,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 4330.7,
+        "year": 2025,
+        "first": {
+          "value": 4705.7,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 26.72,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 64.26,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 89.3,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "TGO": {
+      "population": {
+        "value": 8591626,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 11889949067.47,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1383.9,
+        "year": 2025
+      },
+      "area": {
+        "value": 56785,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 22.46,
+        "year": 2024,
+        "first": {
+          "value": 23.32,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 12244.6,
+        "year": 2025,
+        "first": {
+          "value": 12684.6,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 44.39,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 62.94,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 61.1,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -3.5,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "TUN": {
+      "population": {
+        "value": 12348573,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 57502836548.09,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 4656.64,
+        "year": 2025
+      },
+      "area": {
+        "value": 163610,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 4.44,
+        "year": 2024,
+        "first": {
+          "value": 4.3,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 6874.9,
+        "year": 2025,
+        "first": {
+          "value": 6678.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 70.7,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 76.71,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 100,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 2.9,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "UGA": {
+      "population": {
+        "value": 51384894,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 61985829288.15,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1206.3,
+        "year": 2025
+      },
+      "area": {
+        "value": 241551,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 11.95,
+        "year": 2024,
+        "first": {
+          "value": 17.02,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 23676.7,
+        "year": 2025,
+        "first": {
+          "value": 34008.4,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 31.94,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 68.49,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 55.3,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -30.4,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "EGY": {
+      "population": {
+        "value": 118365995,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 365254630179.74,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 3085.81,
+        "year": 2025
+      },
+      "area": {
+        "value": 1001450,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 0,
+        "year": 2024,
+        "first": {
+          "value": 0,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 41.1,
+        "year": 2025,
+        "first": {
+          "value": 39.1,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 42.9,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 71.81,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 100,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 5.1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "TZA": {
+      "population": {
+        "value": 70545865,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 90143496090.44,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1318.82,
+        "year": 2025
+      },
+      "area": {
+        "value": 945500,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 49.63,
+        "year": 2024,
+        "first": {
+          "value": 61.11,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 434000,
+        "year": 2025,
+        "first": {
+          "value": 541350,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 36.88,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 67.21,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 52.4,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -19.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "BFA": {
+      "population": {
+        "value": 24074580,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 27627297461.32,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1147.57,
+        "year": 2025
+      },
+      "area": {
+        "value": 274200,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 12.27,
+        "year": 2024,
+        "first": {
+          "value": 23.31,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 32369.7,
+        "year": 2025,
+        "first": {
+          "value": 63779.7,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 28.92,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 61.29,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 34,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -49.2,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "ZMB": {
+      "population": {
+        "value": 21913874,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 28879806220.13,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 1317.88,
+        "year": 2025
+      },
+      "area": {
+        "value": 752612,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 60.5,
+        "year": 2024,
+        "first": {
+          "value": 63.3,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 448742.9,
+        "year": 2025,
+        "first": {
+          "value": 470540,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 45.92,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 66.53,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 53.6,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -4.6,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "DZA": {
+      "population": {
+        "value": 47435312,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 287031225987.74,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 6051,
+        "year": 2025
+      },
+      "area": {
+        "value": 2381740,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 0.71,
+        "year": 2024,
+        "first": {
+          "value": 0.72,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 16913.6,
+        "year": 2025,
+        "first": {
+          "value": 17082.2,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 75.82,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 76.47,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 100,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -1,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "AGO": {
+      "population": {
+        "value": 39040039,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 122174889423.64,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 3129.48,
+        "year": 2025
+      },
+      "area": {
+        "value": 1246700,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 51.15,
+        "year": 2024,
+        "first": {
+          "value": 60.97,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 632623.3,
+        "year": 2025,
+        "first": {
+          "value": 760130.8,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 71.46,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 64.81,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 55.5,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": -16.8,
+        "from": 2000,
+        "year": 2025
+      }
+    },
+    "BWA": {
+      "population": {
+        "value": 2562122,
+        "year": 2025
+      },
+      "gdp": {
+        "value": 19928479839.45,
+        "year": 2025
+      },
+      "gdpPerCapita": {
+        "value": 7778.12,
+        "year": 2025
+      },
+      "area": {
+        "value": 581730,
+        "year": 2024
+      },
+      "forestPct": {
+        "value": 27.76,
+        "year": 2024,
+        "first": {
+          "value": 27.75,
+          "year": 2000
+        }
+      },
+      "forestKm2": {
+        "value": 157302,
+        "year": 2025,
+        "first": {
+          "value": 157279,
+          "year": 2000
+        }
+      },
+      "urbanPct": {
+        "value": 67.96,
+        "year": 2025
+      },
+      "lifeExp": {
+        "value": 69.29,
+        "year": 2024
+      },
+      "electricity": {
+        "value": 80.2,
+        "year": 2024
+      },
+      "forestChange": {
+        "value": 0,
+        "from": 2000,
+        "year": 2025
+      }
+    }
+  }
+}

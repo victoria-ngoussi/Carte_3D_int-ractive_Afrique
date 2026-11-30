@@ -23,19 +23,19 @@ export default function Cursor() {
       rafRef.current = requestAnimationFrame(animate)
     }
 
-    const onEnter = () => circle.classList.add('hovered')
-    const onLeave = () => circle.classList.remove('hovered')
+    // Délégation : fonctionne aussi pour les boutons qui apparaissent plus tard.
+    const onOver = (e) => {
+      const hit = e.target.closest?.('a, button:not(:disabled), [data-hover]')
+      circle.classList.toggle('hovered', Boolean(hit))
+    }
 
     document.addEventListener('mousemove', onMove)
+    document.addEventListener('mouseover', onOver)
     rafRef.current = requestAnimationFrame(animate)
-
-    document.querySelectorAll('a, button, [data-hover]').forEach(el => {
-      el.addEventListener('mouseenter', onEnter)
-      el.addEventListener('mouseleave', onLeave)
-    })
 
     return () => {
       document.removeEventListener('mousemove', onMove)
+      document.removeEventListener('mouseover', onOver)
       cancelAnimationFrame(rafRef.current)
     }
   }, [])
@@ -66,6 +66,8 @@ export default function Cursor() {
                       top 0.3s ease, left 0.3s ease,
                       border-color 0.3s ease, background 0.3s ease;
         }
+        @media (hover: none) { #cursor-dot, #cursor-circle { display: none; } }
+        body.cursor-country #cursor-circle,
         #cursor-circle.hovered {
           width: 64px; height: 64px;
           top: -32px; left: -32px;
