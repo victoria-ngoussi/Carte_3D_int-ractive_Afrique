@@ -2,7 +2,7 @@
 
 Une carte 3D interactive des 54 pays d'Afrique. On part d'un ciel étoilé, la planète apparaît, les continents se dessinent un à un, puis on plonge sur l'Afrique pour l'explorer pays par pays : fleuves, relief, langues, peuples, histoire et données.
 
-**Site en ligne :** _lien Netlify à venir_
+**Site en ligne : [africa-interactive.netlify.app](https://africa-interactive.netlify.app/)**
 
 <!-- Ajouter ici une capture ou un GIF : docs/apercu.gif -->
 
