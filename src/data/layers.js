@@ -1,6 +1,7 @@
 import { AFRICA } from './africa.js'
 import { countriesData } from './countries.js'
 import indicators from './generated/indicators.json'
+import languages from './generated/languages.json'
 import { fmtCount, fmtUSD, fmtPct, fmtYears, fmtSigned } from './format.js'
 
 const STATS = indicators.countries
@@ -70,6 +71,7 @@ export function countryInfo(id) {
   return {
     id, iso3: ref.iso3, name: ref.nom, region: ref.region, dispute: ref.dispute,
     stats: STATS[ref.iso3] ?? null,
+    languageCount: languages.byCountry[ref.iso3] ?? null,
     ...(fiche ?? {}),
     hasFiche: Boolean(fiche),
   }

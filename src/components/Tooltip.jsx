@@ -10,7 +10,9 @@ export default function Tooltip({ ref }) {
       if (!node) return
       if (!info) { node.classList.remove('visible'); return }
       const c = AFRICA[info.id]
-      node.textContent = info.mode === 'globe' ? 'Afrique · cliquer pour explorer' : c?.nom ?? ''
+      node.textContent = info.kind === 'language'
+        ? `${info.name} · ${info.family}`
+        : info.mode === 'globe' ? 'Afrique · cliquer pour explorer' : c?.nom ?? ''
       node.style.transform = `translate(${info.x + 18}px, ${info.y - 12}px)`
       node.classList.add('visible')
     },

@@ -79,6 +79,11 @@ export default function CountryPanel({ country, onClose }) {
           <div className="divider" />
           <Tags title="Peuples" items={country.ethnies} tone="gold" />
           <Tags title="Langues" items={country.langues} tone="violet" />
+          {country.languageCount && (
+            <p className="panel-note">
+              {country.languageCount} langues recensées dans le pays par Glottolog. Active la couche « Langues » pour les voir sur la carte.
+            </p>
+          )}
           <Tags title="Religions" items={country.religions} tone="blue" />
           <div className="divider" />
           <Text title="Traditions">{country.traditions}</Text>

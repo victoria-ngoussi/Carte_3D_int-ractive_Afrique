@@ -7,6 +7,9 @@ import gsap from 'gsap'
 import { africaIdOf } from '../data/africa.js'
 import { toVec3, fromVec3, polygonsOf, linesToSegments, continentOf } from './geo.js'
 import { createStars, createNebula, createAtmosphere } from './sky.js'
+import { AfricaGround } from './overlays.js'
+import geoMeta from '../data/generated/geo-meta.json'
+import languagesData from '../data/generated/languages.json'
 
 // Rayons (globe = 1). Les pays d'Afrique sont des prismes qui partent de
 // sous l'océan : on les fait « émerger » en jouant sur leur échelle.
@@ -44,6 +47,8 @@ export default class Experience {
     this.pointer = new THREE.Vector2()
     this.pointerDirty = false
     this.disposed = false
+    this.overlays = { rivers: false, languages: false, relief: false }
+    this.langHover = -1
 
     this.#initRenderer()
     this.#initScene()
@@ -328,12 +333,113 @@ export default class Experience {
     for (const id of this.countries.keys()) this.#refreshCountry(id, 0.8)
   }
 
+  // ---------------------------------------------------------------- couches : relief, fleuves, langues
+
+  // Grille pays + altitude (public/data/terrain.bin), chargée à la première couche activée.
+  #ensureGround() {
+    this.groundPromise ??= (async () => {
+      const res = await fetch(`${import.meta.env.BASE_URL}data/terrain.bin`)
+      if (!res.ok) throw new Error(`terrain.bin : HTTP ${res.status}`)
+      const ground = new AfricaGround(await res.arrayBuffer(), geoMeta)
+      this.borders = ground.buildDrapedBorders(this.countries)
+      this.globe.add(this.borders)
+      this.ground = ground
+      return ground
+    })()
+    return this.groundPromise
+  }
+
+  #ensureRivers(g) {
+    this.riversPromise ??= import('../data/generated/rivers.json').then(({ default: d }) => {
+      this.rivers = g.buildRivers(d.rivers, this.renderer.getPixelRatio())
+      this.lakes = g.buildLakes(d.lakes)
+      this.globe.add(this.lakes, this.rivers)
+    })
+    return this.riversPromise
+  }
+
+  #ensureLanguages(g) {
+    if (!this.languages) {
+      this.langData = languagesData
+      this.languages = g.buildLanguages(languagesData, this.renderer.getPixelRatio())
+      this.globe.add(this.languages)
+    }
+  }
+
+  async setOverlay(name, on) {
+    this.overlays[name] = on
+    const g = await this.#ensureGround()
+    if (name === 'rivers') await this.#ensureRivers(g)
+    if (name === 'languages') await this.#ensureLanguages(g)
+    if (this.disposed || this.overlays[name] !== on) return
+
+    if (name === 'rivers') {
+      gsap.to([this.rivers.material.uniforms.uOpacity, this.lakes.userData.material.uniforms.uOpacity], {
+        value: on ? 1 : 0, duration: 0.9, overwrite: 'auto',
+      })
+    } else if (name === 'languages') {
+      gsap.to(this.languages.material.uniforms.uOpacity, { value: on ? 1 : 0, duration: 0.9, overwrite: 'auto' })
+      if (!on) this.#setLangHover(-1)
+    } else if (name === 'relief') {
+      this.#setRelief(on)
+    }
+  }
+
+  setLanguageFilter(familyIndex) {
+    if (this.languages) this.languages.material.uniforms.uOnly.value = familyIndex ?? -1
+  }
+
+  // Les pays s'enfoncent, le terrain sort de l'océan ; fleuves et langues suivent le relief.
+  #setRelief(on) {
+    const g = this.ground
+    if (on && !this.terrain) {
+      this.terrain = g.buildTerrain()
+      this.terrain.scale.setScalar(0.97)
+      this.globe.add(this.terrain)
+    }
+    if (!this.terrain) return
+    this.terrain.visible = true
+    const s = on ? 1 : 0.97
+    const tl = gsap.timeline({ onComplete: () => { if (!on) this.terrain.visible = false } })
+    tl.to(g.uniforms.uRelief, { value: on ? 1 : 0, duration: 1.4, ease: 'power2.inOut' }, 0)
+    tl.to(this.terrain.scale, { x: s, y: s, z: s, duration: 1.5, ease: on ? 'power3.out' : 'power2.in' }, 0)
+    tl.to(this.terrain.material, { opacity: on ? 1 : 0, duration: 1 }, on ? 0 : 0.5)
+    tl.to(this.borders.material.uniforms.uOpacity, { value: on ? 1 : 0, duration: 1 }, on ? 0.4 : 0)
+    for (const id of this.countries.keys()) this.#refreshCountry(id, 1.2)
+  }
+
+  // Survol des langues : projection à l'écran des points visibles, le plus proche du curseur.
+  #pickLanguage() {
+    if (!this.languages || !this.overlays.languages || !this.pointerClient) return -1
+    const r = this.renderer.domElement.getBoundingClientRect()
+    const only = this.languages.material.uniforms.uOnly.value
+    const v = new THREE.Vector3()
+    const cam = this.camera.position
+    let best = -1, bestD = 9
+    this.langData.langs.forEach(([lng, lat, fam], i) => {
+      if (only >= 0 && fam !== only) return
+      this.ground.placeJS(lng, lat, 0.003, v)
+      if (v.dot(cam) - v.lengthSq() < 0) return // face cachée
+      v.project(this.camera)
+      const d = Math.hypot((v.x + 1) / 2 * r.width + r.left - this.pointerClient.x, (1 - v.y) / 2 * r.height + r.top - this.pointerClient.y)
+      if (d < bestD) { bestD = d; best = i }
+    })
+    return best
+  }
+
+  #setLangHover(i) {
+    this.langHover = i
+    if (this.languages) this.languages.material.uniforms.uHover.value = i
+  }
+
   // ---------------------------------------------------------------- état visuel d'un pays
 
   #scaleTarget(id) {
     if (this.mode === 'globe' || this.mode === 'intro') {
       return { x: SCALE_GLOBE, y: SCALE_GLOBE, z: SCALE_GLOBE }
     }
+    // En mode relief, les prismes des pays redescendent sous l'océan : le terrain prend le relais.
+    if (this.overlays.relief) return { x: SCALE_HIDDEN, y: SCALE_HIDDEN, z: SCALE_HIDDEN }
     const t = this.layer?.values[id]
     let s = SCALE_AFRICA + (t != null ? t * LIFT_DATA : 0)
     if (id === this.hoveredId) s += LIFT_HOVER
@@ -370,8 +476,15 @@ export default class Experience {
       duration, overwrite: 'auto',
     })
     gsap.to(c.side, { opacity: dim ? 0.55 : 1, duration, overwrite: 'auto' })
-    gsap.to(c.outline.material, { opacity: isSel || isHov ? 1 : dim ? 0.35 : 0.9, duration, overwrite: 'auto' })
+    gsap.to(c.outline.material, {
+      opacity: this.overlays.relief ? 0 : isSel || isHov ? 1 : dim ? 0.35 : 0.9, duration, overwrite: 'auto',
+    })
     c.outline.material.color.set(isSel ? 0xffffff : isHov ? 0xd9f1ff : 0x9fd8ff)
+    if (this.borders) {
+      const u = this.borders.material.uniforms
+      u.uHover.value = this.hoveredId ? this.ground.indexOfId(this.hoveredId) : -1
+      u.uSel.value = this.selectedId ? this.ground.indexOfId(this.selectedId) : -1
+    }
   }
 
   // ---------------------------------------------------------------- caméra
@@ -509,6 +622,14 @@ export default class Experience {
     if (!this.pickables) return null
     // Le décalage de vue (panneau ouvert) est pris en compte par la matrice de projection.
     this.raycaster.setFromCamera(this.pointer, this.camera)
+    if (this.overlays.relief && this.terrain) {
+      // Relief : on vise la sphère (rapide) puis on lit le pays dans la grille.
+      const hit = this.raycaster.intersectObject(this.ocean, false)[0]
+      if (!hit) return null
+      const { lat, lng } = fromVec3(hit.point)
+      const i = this.ground.cell(lng, lat)
+      return i < 0 ? null : this.ground.idOfIndex(this.ground.countries[i])
+    }
     const hit = this.raycaster.intersectObjects(this.pickables, false)[0]
     return hit?.object.userData.id ?? null
   }
@@ -549,7 +670,28 @@ export default class Experience {
       const id = this.#pick()
       if (this.mode === 'africa') this.#setHovered(id)
       else document.body.classList.toggle('cursor-country', Boolean(id))
-      this.cb.onHover?.(id && this.pointerClient ? { id, ...this.pointerClient, mode: this.mode } : null)
+      const li = this.mode === 'africa' ? this.#pickLanguage() : -1
+      this.#setLangHover(li)
+      if (li >= 0) {
+        const [, , fam, name] = this.langData.langs[li]
+        this.cb.onHover?.({ kind: 'language', name, family: this.langData.families[fam].nom, ...this.pointerClient })
+      } else {
+        this.cb.onHover?.(id && this.pointerClient ? { id, ...this.pointerClient, mode: this.mode } : null)
+      }
+    }
+
+    if (this.ground) {
+      const u = this.ground.uniforms
+      u.uTime.value = t
+      // Chaque couche lit la hauteur du prisme de son pays dans ce tableau.
+      const lift = u.uLift.value
+      lift[0] = SCALE_AFRICA
+      this.ground.meta.ids.forEach((id, i) => { lift[i + 1] = this.countries.get(id)?.group.scale.x ?? SCALE_AFRICA })
+      if (this.rivers) this.renderer.getDrawingBufferSize(this.rivers.material.uniforms.uResolution.value)
+      if (this.languages) {
+        const above = this.camera.position.length() - 1
+        this.languages.material.uniforms.uSize.value = this.renderer.getPixelRatio() * THREE.MathUtils.clamp(4 + 2.5 / (above + 0.3), 5, 10)
+      }
     }
 
     this.renderer.render(this.scene, this.camera)
@@ -566,6 +708,8 @@ export default class Experience {
     el.removeEventListener('pointerleave', this.onPointerLeave)
     window.removeEventListener('resize', this.onResize)
     document.body.classList.remove('cursor-country')
+    this.ground?.uniforms.uHeightTex.value.dispose()
+    this.ground?.uniforms.uCountryTex.value.dispose()
     this.controls.dispose()
     this.scene.traverse(o => {
       o.geometry?.dispose()

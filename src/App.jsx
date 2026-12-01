@@ -5,6 +5,7 @@ import Intro from './components/Intro'
 import Tooltip from './components/Tooltip'
 import CountryPanel from './components/CountryPanel'
 import DataSwitcher from './components/DataSwitcher'
+import LayersPanel from './components/LayersPanel'
 import { computeLayer, countryInfo } from './data/layers.js'
 import './App.css'
 
@@ -17,9 +18,25 @@ export default function App() {
   const [phase, setPhase] = useState('intro')
   const [selectedId, setSelectedId] = useState(null)
   const [activeData, setActiveData] = useState('pays')
+  const [overlays, setOverlays] = useState({ rivers: false, relief: false, languages: false })
+  const [loadingLayer, setLoadingLayer] = useState({})
+  const [langFilter, setLangFilter] = useState(-1)
 
   const layer = useMemo(() => computeLayer(activeData), [activeData])
   useEffect(() => { expRef.current?.setLayer(layer) }, [layer, ready])
+  useEffect(() => { expRef.current?.setLanguageFilter(langFilter) }, [langFilter])
+
+  // Ref miroir : deux clics rapprochés lisent toujours l'état à jour.
+  const overlaysRef = useRef(overlays)
+  const toggleOverlay = name => {
+    const on = !overlaysRef.current[name]
+    overlaysRef.current = { ...overlaysRef.current, [name]: on }
+    setOverlays(overlaysRef.current)
+    setLoadingLayer(l => ({ ...l, [name]: true }))
+    expRef.current?.setOverlay(name, on)
+      .catch(err => { console.error(err); setError(err) })
+      .finally(() => setLoadingLayer(l => ({ ...l, [name]: false })))
+  }
 
   const enter = useCallback(() => {
     setPhase('entering')
@@ -36,6 +53,10 @@ export default function App() {
   const backToGlobe = () => {
     setSelectedId(null)
     setActiveData('pays')
+    setLangFilter(-1)
+    for (const [name, on] of Object.entries(overlays)) if (on) expRef.current.setOverlay(name, false)
+    overlaysRef.current = { rivers: false, relief: false, languages: false }
+    setOverlays(overlaysRef.current)
     setPhase('leaving')
     expRef.current.backToGlobe().then(() => setPhase('globe'))
   }
@@ -82,7 +103,14 @@ export default function App() {
 
       {phase === 'africa' && (
         <>
-          <DataSwitcher activeData={activeData} setActiveData={setActiveData} layer={layer} shifted={Boolean(selectedId)} />
+          <DataSwitcher
+            activeData={activeData} setActiveData={setActiveData} layer={layer}
+            shifted={Boolean(selectedId)} disabled={overlays.relief}
+          />
+          <LayersPanel
+            overlays={overlays} loading={loadingLayer} onToggle={toggleOverlay}
+            langFilter={langFilter} setLangFilter={setLangFilter}
+          />
           <p className="hint hint-corner fade-in">Glisse pour tourner · molette pour zoomer · clique sur un pays</p>
           <div className={`hud-actions fade-in ${selectedId ? 'shifted' : ''}`}>
             <button className="btn" onClick={() => { setSelectedId(null); expRef.current.resetView() }} data-hover>↺ Vue d'ensemble</button>
