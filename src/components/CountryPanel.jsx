@@ -1,5 +1,6 @@
 import { DATA_META } from '../data/layers.js'
 import { FICHES_UPDATED } from '../data/countries.js'
+import { flagOf } from '../data/flags.js'
 import { fmtCount, fmtUSD, fmtKm2, fmtPct, fmtYears, fmtSigned } from '../data/format.js'
 
 function Stat({ label, value, sub, entry }) {
@@ -34,15 +35,35 @@ function Text({ title, children }) {
   )
 }
 
+function Flag({ flag }) {
+  if (!flag) return null
+  return (
+    <section className="panel-section">
+      <h3 className="panel-label">Le drapeau · adopté en {flag.adopte}</h3>
+      <ul className="flag-colors">
+        {flag.couleurs.map(col => (
+          <li key={col.hex + col.nom}>
+            <i style={{ background: col.hex }} aria-hidden="true" />
+            <p><b>{col.nom}</b>{col.sens && <> · {col.sens}</>}</p>
+          </li>
+        ))}
+      </ul>
+      {flag.note && <p className="panel-note">{flag.note}</p>}
+    </section>
+  )
+}
+
 export default function CountryPanel({ country, onClose }) {
   if (!country) return null
+  const flag = flagOf(country.iso3)
   const s = country.stats ?? {}
   const fc = s.forestChange
 
   return (
     <aside key={country.id} className="country-panel cloth" aria-label={`Fiche ${country.name}`}>
       <header className="panel-head">
-        <div>
+        <div className="panel-id">
+          {flag && <span className="panel-flag"><img src={flag.src} alt={`Drapeau : ${country.name}`} /></span>}
           <p className="panel-label">{country.region}</p>
           <h2 className="panel-title">{country.name}</h2>
           <p className="panel-capital">
@@ -71,6 +92,8 @@ export default function CountryPanel({ country, onClose }) {
       ) : (
         <p className="panel-text muted">Ce territoire n'est pas couvert par les statistiques de la Banque mondiale.</p>
       )}
+
+      <Flag flag={flag} />
 
       {country.hasFiche ? (
         <>
@@ -102,7 +125,7 @@ export default function CountryPanel({ country, onClose }) {
       )}
 
       <footer className="panel-foot">
-        Chiffres : {DATA_META.source}, {DATA_META.license} (année au survol).
+        Chiffres : {DATA_META.source}, {DATA_META.license} (année au survol). Drapeaux : flag-icons (MIT).
         {country.hasFiche && <> Fiche relue en {FICHES_UPDATED} ; la situation politique peut avoir évolué.</>}
       </footer>
     </aside>

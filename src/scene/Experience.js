@@ -4,10 +4,12 @@ import ConicPolygonGeometry from 'three-conic-polygon-geometry'
 import * as topojson from 'topojson-client'
 import { geoCentroid, geoBounds, geoGraticule10 } from 'd3-geo'
 import gsap from 'gsap'
-import { africaIdOf } from '../data/africa.js'
+import { AFRICA, africaIdOf } from '../data/africa.js'
+import { FLAGS } from '../data/flags.js'
 import { toVec3, fromVec3, polygonsOf, linesToSegments, continentOf } from './geo.js'
 import { createStars, createNebula, createAtmosphere } from './sky.js'
 import { AfricaGround } from './overlays.js'
+import { buildFlagThread } from './thread.js'
 import geoMeta from '../data/generated/geo-meta.json'
 import languagesData from '../data/generated/languages.json'
 
@@ -223,7 +225,7 @@ export default class Experience {
         type: 'Feature',
         geometry: { type: 'MultiPolygon', coordinates: feats.flatMap(f => polygonsOf(f.geometry)) },
       }
-      this.countries.set(id, { group, cap, side, outline, color, baseColor: color.clone(), feature: merged })
+      this.countries.set(id, { group, cap, side, outline, rings, color, baseColor: color.clone(), feature: merged })
       this.africa.add(group)
     }
   }
@@ -305,6 +307,7 @@ export default class Experience {
     this.selectedId = id
     if (prev) this.#refreshCountry(prev)
     this.#refreshCountry(id)
+    this.#sew(id)
 
     const [lng, lat] = geoCentroid(c.feature)
     const [[x0, y0], [x1, y1]] = geoBounds(c.feature)
@@ -320,11 +323,35 @@ export default class Experience {
     if (!prev) return
     this.selectedId = null
     this.#refreshCountry(prev)
+    this.#unsew()
     gsap.to(this, { viewShift: 0, duration: 0.9, ease: 'power3.out', onUpdate: () => this.#applyViewOffset() })
     if (fly && this.mode === 'africa') {
       const { lat, lng } = fromVec3(this.camera.position)
       this.#runFlight({ lat, lng, dist: Math.max(viewAfrica(this.camera.aspect).dist * 0.75, this.camera.position.length()) }, 1.1)
     }
+  }
+
+  // Le fil aux couleurs du drapeau fait le tour du pays, comme une aiguille qui coud.
+  #sew(id) {
+    this.#unsew()
+    const hex = FLAGS[AFRICA[id]?.iso3]?.couleurs.map(x => x.hex)
+    if (!hex?.length) return
+    const c = this.countries.get(id)
+    const thread = buildFlagThread(c.rings, hex, this.renderer.getPixelRatio())
+    c.group.add(thread)
+    this.thread = thread
+    gsap.to(thread.material.uniforms.uProgress, { value: 1, duration: 2.2, delay: 0.5, ease: 'power2.inOut' })
+  }
+
+  #unsew() {
+    const thread = this.thread
+    if (!thread) return
+    this.thread = null
+    gsap.killTweensOf(thread.material.uniforms.uProgress)
+    gsap.to(thread.material.uniforms.uOpacity, {
+      value: 0, duration: 0.4,
+      onComplete: () => { thread.removeFromParent(); thread.geometry.dispose(); thread.material.dispose() },
+    })
   }
 
   // values : { id → t ∈ [0,1] } ; palette : 3 couleurs. null = vue « pays ».
@@ -477,7 +504,9 @@ export default class Experience {
     })
     gsap.to(c.side, { opacity: dim ? 0.55 : 1, duration, overwrite: 'auto' })
     gsap.to(c.outline.material, {
-      opacity: this.overlays.relief ? 0 : isSel || isHov ? 1 : dim ? 0.35 : 0.9, duration, overwrite: 'auto',
+      // Sous le fil du drapeau, le contour blanc se fait discret.
+      opacity: this.overlays.relief ? 0 : isSel && FLAGS[AFRICA[id]?.iso3] ? 0.3 : isSel || isHov ? 1 : dim ? 0.35 : 0.9,
+      duration, overwrite: 'auto',
     })
     c.outline.material.color.set(isSel ? 0xffffff : isHov ? 0xd9f1ff : 0x9fd8ff)
     if (this.borders) {
@@ -692,6 +721,13 @@ export default class Experience {
         const above = this.camera.position.length() - 1
         this.languages.material.uniforms.uSize.value = this.renderer.getPixelRatio() * THREE.MathUtils.clamp(4 + 2.5 / (above + 0.3), 5, 10)
       }
+    }
+
+    if (this.thread) {
+      const u = this.thread.material.uniforms
+      this.renderer.getDrawingBufferSize(u.uResolution.value)
+      // En relief, le pays s'enfonce sous le terrain : le fil s'efface avec lui.
+      u.uOpacity.value = THREE.MathUtils.lerp(u.uOpacity.value, this.overlays.relief ? 0 : 1, 0.08)
     }
 
     this.renderer.render(this.scene, this.camera)

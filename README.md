@@ -9,6 +9,7 @@ Une carte 3D interactive des 54 pays d'Afrique. On part d'un ciel étoilé, la p
 ## Ce qu'on peut faire
 
 - **Une seule scène continue** : étoiles, nébuleuse, atmosphère, apparition des continents, puis vol de caméra jusqu'à l'Afrique. Seule l'Afrique est cliquable.
+- **Drapeaux** : chaque fiche montre le drapeau du pays, la signification de chacune de ses couleurs et son année d'adoption. Sur la carte, le pays sélectionné est entouré d'un fil cousu aux couleurs de son drapeau.
 - **54 fiches pays** : politique, histoire, peuples, langues, religions, traditions, arts, faune, flore, fleuves, reliefs, climat, ressources, et 8 indicateurs de la Banque mondiale (avec l'année de chaque chiffre).
 - **Calques de données** : population, PIB par habitant, forêt, déforestation depuis 2000, espérance de vie. Chaque pays s'élève en proportion de sa valeur.
 - **Couches géographiques**, combinables :
@@ -74,6 +75,7 @@ Le placement à l'écran se fait dans les shaders : chaque point de fleuve ou de
 | Frontières, fleuves, lacs | [Natural Earth](https://www.naturalearthdata.com/) | Domaine public |
 | Relief | [Terrarium](https://registry.opendata.aws/terrain-tiles/) (Mapzen / AWS Open Data, dérivé de SRTM et ETOPO1) | Voir la page des sources |
 | Langues | [Glottolog](https://glottolog.org/) | CC BY 4.0 |
+| Drapeaux | [flag-icons](https://github.com/lipis/flag-icons) | MIT |
 | Indicateurs | [Banque mondiale](https://data.worldbank.org/) | CC BY 4.0 |
 | Fiches pays | Rédaction propre, relue en 2026 | — |
 
