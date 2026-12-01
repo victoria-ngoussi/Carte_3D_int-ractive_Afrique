@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Cursor from './components/Cursor'
-import Stage from './components/Stage'
 import Intro from './components/Intro'
 import Tooltip from './components/Tooltip'
 import CountryPanel from './components/CountryPanel'
@@ -8,6 +7,9 @@ import DataSwitcher from './components/DataSwitcher'
 import LayersPanel from './components/LayersPanel'
 import { computeLayer, countryInfo } from './data/layers.js'
 import './App.css'
+
+// La scène 3D (Three.js, ~600 Ko) arrive dans un second temps : l'intro s'affiche tout de suite.
+const Stage = lazy(() => import('./components/Stage'))
 
 // Phases : intro → entering → globe → diving → africa (→ leaving → globe)
 export default function App() {
@@ -75,6 +77,7 @@ export default function App() {
   return (
     <div className="app">
       <Cursor />
+      <Suspense fallback={null}>
       <Stage
         expRef={expRef}
         onReady={() => setReady(true)}
@@ -83,6 +86,7 @@ export default function App() {
         onSelect={setSelectedId}
         onRequestAfrica={explore}
       />
+      </Suspense>
       <Tooltip ref={tooltipRef} />
 
       {phase === 'intro' && <Intro ready={ready} onEnter={enter} />}
@@ -113,8 +117,8 @@ export default function App() {
           />
           <p className="hint hint-corner fade-in">Glisse pour tourner · molette pour zoomer · clique sur un pays</p>
           <div className={`hud-actions fade-in ${selectedId ? 'shifted' : ''}`}>
-            <button className="btn" onClick={() => { setSelectedId(null); expRef.current.resetView() }} data-hover>↺ Vue d'ensemble</button>
-            <button className="btn" onClick={backToGlobe} data-hover>◐ Globe</button>
+            <button className="btn" onClick={() => { setSelectedId(null); expRef.current.resetView() }} data-hover aria-label="Vue d'ensemble">↺<span> Vue d'ensemble</span></button>
+            <button className="btn" onClick={backToGlobe} data-hover aria-label="Retour au globe">◐<span> Globe</span></button>
           </div>
         </>
       )}

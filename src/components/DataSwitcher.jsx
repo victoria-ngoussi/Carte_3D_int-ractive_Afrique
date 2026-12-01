@@ -3,7 +3,7 @@ import { LAYERS } from '../data/layers.js'
 export default function DataSwitcher({ activeData, setActiveData, layer, shifted, disabled }) {
   return (
     <div className={`switcher-wrap fade-in ${shifted ? 'shifted' : ''} ${disabled ? 'disabled' : ''}`}>
-      <div className="switcher" role="tablist" aria-label="Calque de données">
+      <div className="switcher cloth cloth-sewn" role="tablist" aria-label="Calque de données">
         {LAYERS.map(opt => (
           <button
             key={opt.id}

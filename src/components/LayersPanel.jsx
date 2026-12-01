@@ -20,7 +20,7 @@ export default function LayersPanel({ overlays, loading, onToggle, langFilter, s
   const maxElev = 4000
   const hypso = `linear-gradient(90deg, ${HYPSO.map(([m, c]) => `${c} ${(m / 4000) * 100}%`).join(', ')})`
   return (
-    <aside className="layers fade-in" aria-label="Couches de la carte">
+    <aside className="layers cloth cloth-sewn fade-in" aria-label="Couches de la carte">
       <p className="layers-title">Couches</p>
       {LAYERS.map(l => (
         <button

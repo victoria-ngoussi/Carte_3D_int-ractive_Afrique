@@ -47,7 +47,8 @@ export default function Cursor() {
           position: fixed;
           top: -4px; left: -4px;
           width: 8px; height: 8px;
-          background: #00f5d4;
+          background: #efe7d4;
+          box-shadow: 0 0 10px rgba(63,109,255,.9);
           border-radius: 50%;
           pointer-events: none;
           z-index: 9999;
@@ -57,7 +58,7 @@ export default function Cursor() {
           position: fixed;
           top: -20px; left: -20px;
           width: 40px; height: 40px;
-          border: 1px solid rgba(0,180,216,0.5);
+          border: 1px dashed rgba(239,231,212,0.45);
           border-radius: 50%;
           pointer-events: none;
           z-index: 9998;
@@ -71,8 +72,8 @@ export default function Cursor() {
         #cursor-circle.hovered {
           width: 64px; height: 64px;
           top: -32px; left: -32px;
-          border-color: #00b4d8;
-          background: rgba(0,180,216,0.06);
+          border-color: #8fd8ff;
+          background: rgba(63,109,255,0.12);
         }
       `}</style>
       <div id="cursor-dot" ref={dotRef} />

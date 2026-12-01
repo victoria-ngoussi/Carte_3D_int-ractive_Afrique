@@ -40,7 +40,7 @@ export default function CountryPanel({ country, onClose }) {
   const fc = s.forestChange
 
   return (
-    <aside key={country.id} className="country-panel" aria-label={`Fiche ${country.name}`}>
+    <aside key={country.id} className="country-panel cloth" aria-label={`Fiche ${country.name}`}>
       <header className="panel-head">
         <div>
           <p className="panel-label">{country.region}</p>
